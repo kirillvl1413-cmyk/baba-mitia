@@ -783,4 +783,14 @@ if(place)start(place,()=>say(B,'Чат зовёт! Идём, Митя.','joy'));
 else if(m.includes('танц')||/пляш|попляс|плясат|станцу/.test(m)){queue=[];B.act=M.act='танец';window.danceT=Date.now()+14000;say(M,'Баб, жги!','joy');say(B,'Эх, где мои семнадцать лет!','joy')}
 else react(v)};
 start('плита',events[1][1]);requestAnimationFrame(t=>{last=t/1000;frame(t)});
+
+const _hero=hero;
+hero=function(p,t){_hero(p,t);if(!(p.x>2800)||p.sc===undefined&&p.k!==undefined&&false)return;
+const walk=Math.abs(p.to-p.x)>4,y=walk?-Math.abs(Math.sin(t*10))*14:Math.sin(t*2+p.g)*3,g=p.mod??p.g;
+x.save();x.translate(p.x,1000);if(p.sc)x.scale(p.sc,p.sc);x.translate(0,y);
+if(g){P('#c0392b','M-64,-290C-20,-308 20,-308 64,-290C94,-240 88,-170 94,-100C40,-84 -40,-84 -94,-100C-88,-170 -94,-240 -64,-290Z');L('M0,-296L0,-92','#fff',4);P('#fff','M-30,-300L30,-300L22,-278L-22,-278Z')}
+else{P('#7b4a8c','M-68,-288C-20,-305 20,-305 68,-288C88,-230 92,-160 124,-74C60,-54 -60,-54 -124,-74C-92,-160 -88,-230 -68,-288Z');P('#d9a441','M-56,-292L56,-292L48,-262L-48,-262Z');L('M0,-262L0,-80','#d9a441',4)}
+x.restore()};
+const _ext=ext;
+ext=function(t){_ext(t);box(2690,430,150,450,'#5a3b2a',12);box(2706,446,118,418,'#8a5230',8);el(2810,660,8,8,'#ffd23f',3);box(2680,420,170,16,'#3a2a20',4,0)};
 </script></body></html>
