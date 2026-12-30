@@ -793,4 +793,9 @@ else{P('#7b4a8c','M-68,-288C-20,-305 20,-305 68,-288C88,-230 92,-160 124,-74C60,
 x.restore()};
 const _ext=ext;
 ext=function(t){_ext(t);box(2690,430,150,450,'#5a3b2a',12);box(2706,446,118,418,'#8a5230',8);el(2810,660,8,8,'#ffd23f',3);box(2680,420,170,16,'#3a2a20',4,0)};
+
+const SCHED=[[21,7,['спальня','ванная']],[7,9,['плита','холодильник']],[9,12,['диван','студия','двор']],[12,14,['плита','холодильник','диван']],[14,18,['двор','баня','огород','каток','соседи','колодец','костёр']],[18,21,['телевизор','ёлка','диван','плита']]];
+function prefSpots(){const h=new Date().getHours();for(const[a,b,l]of SCHED){if(a>b?(h>=a||h<b):(h>=a&&h<b))return l.filter(k=>k in spots)}return Object.keys(spots)}
+roomScene=function(){let L=ROOMSC.filter(s=>!s[2]||NIGHT()<.5);const P=prefSpots();const F=L.filter(s=>P.includes(s[0]));const s=pk2(F.length?F:L);start(s[0],s[1])};
+setTimeout(()=>{try{const P=prefSpots(),k=P[Math.random()*P.length|0];B.x=B.to=spots[k]-260;M.x=M.to=spots[k]+260}catch(e){}},300);
 </script></body></html>
